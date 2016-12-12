@@ -25,7 +25,7 @@ The wayback* and was-robots* VMs both mount the `/web-archiving-stacks`, and onl
 
 We will implement a storage plan that uses relatively small (~10TB) NFS mounts that, as a collection, will hold all the WARC files.
 
-- `/web-archiving-stacks/data`
+- `/web-archiving-stacks-01/data`
 - `/web-archiving-stacks-02/data`
 - `/web-archiving-stacks-03/data`
 - ...
