@@ -32,7 +32,7 @@ We will implement a storage plan that uses relatively small (~10TB) NFS mounts t
 
 The implications of this is that the `path-index.txt` file which maps WARC files into file system locations will need to accomodate the multiple partitions. Also the common-accessioning shelving mechanism will need to accomodate the multiple partitions, as will any other robot code that reads from the web archiving stacks.
 
-The application logic that does the CRUD operations for this scheme will be implemented as an open-source Ruby gem so that it may be shared with other projects. We will follow the logic in the SDR preservation core code, that is, roughly:
+The application logic that does the CRUD operations for this scheme will be implemented as an open-source Ruby gem so that it may be shared with other projects. We will follow the logic in the SDR preservation core code (specifically, [Moab's `StorageRepository`](https://github.com/sul-dlss/moab-versioning/blob/master/lib/moab/storage_repository.rb#L22)), that is, roughly:
 
  - config: list all partitions in the repository
  - create: use last partition
@@ -42,6 +42,7 @@ The application logic that does the CRUD operations for this scheme will be impl
 
 - Do we want to rename the `/web-archiving-stacks` to `/web-archiving-stacks-01`? It will involve updating the `path-index.txt` file.
 - Are there existing Ruby gems that deal with sharding files that we can reuse?
+- Are there ANY other applications that need read or read/write access to the stacks?
 
 ## Proposal to improve CDX file storage
 
