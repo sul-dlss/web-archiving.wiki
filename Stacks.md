@@ -1,0 +1,44 @@
+## Storage Organization
+
+- `/web-archiving-stacks/`
+  - `app/` - has some JAR files, not sure if used
+  - `data/`
+    - `collections/` - contains WARC files
+    - `indices/` - contains CDX files
+      - `cdx/` - contains master `index.cdx` file
+      - `cdx_backup/` - ???
+      - `cdx_working/` - contains pipeline CDX data per druid
+      - `path/` - contains master `path-index.txt` file
+      - `path_working/` - contains pipeline path data per druid
+    - `tmp/`
+
+- `/web-archiving-stage`
+  - `app` - ???
+  - `jobs` - Holds Heritrix output
+  - `lockss` - ???
+  - `seed` - ???
+  - `tmp`
+
+The wayback* and was-robots* VMs both mount the `/web-archiving-stacks`, and only the was-robots* VMs mount the `/web-archiving-stage` (is this true?).
+
+## Proposal to extend WARC file storage
+
+We will implement a storage plan that uses relatively small (~10TB) NFS mounts that, as a collection, will hold all the WARC files.
+
+- `/web-archiving-stacks/data`
+- `/web-archiving-stacks-02/data`
+- `/web-archiving-stacks-03/data`
+- ...
+
+The implications of this is that the `path-index.txt` file which maps WARC files into file system locations will need to accomodate the multiple partitions. Also the common-accessioning shelving mechanism will need to accomodate the multiple partitions, as will any other robot code that reads from the web archiving stacks.
+
+The application logic that does the CRUD operations for this scheme will be implemented as an open-source Ruby gem so that it may be shared with other projects. We will follow the logic in the SDR preservation core code, that is, roughly:
+
+ - config: list all partitions in the repository
+ - create: use last partition
+ - update/delete/read: use a key and probe each partition to locate the key (as a top-level folder)
+
+
+## Proposal to improve CDX file storage
+
+We will implement a decidated partition for the indices (see SAR-3338). This will not improve performance significantly, but it will improve the organization and keep the partition distinct (and ignorant) for the shared storage plan above.
