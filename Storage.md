@@ -35,14 +35,25 @@ The implications of this is that the `path-index.txt` file which maps WARC files
 The application logic that does the CRUD operations for this scheme will be implemented as an open-source Ruby gem so that it may be shared with other projects. We will follow the logic in the SDR preservation core code (specifically, [Moab's `StorageRepository`](https://github.com/sul-dlss/moab-versioning/blob/master/lib/moab/storage_repository.rb#L22)), that is, roughly:
 
  - config: list all partitions in the repository
- - create: use last partition
- - update/delete/read: use a key and probe each partition to locate the key (as a top-level folder)
+ - create: use last partition (assumed to have free space)
+ - read: use a key and probe each partition to locate the key (as a top-level folder)
+ - update: find the folder, and update in place (assumes to have free space)
+ - delete: find the folder, and delete in place
+
+Over time, when space is needed, we will:
+
+ - create the new partition
+ - update the configuration to list that storage partition in the repository
+ - restart applications
+
+The guidelines from SDR is to add another partition when the latest partition is at 75% capacity. This allows for updates in place.
 
 #### Open questions
 
 - Do we want to rename the `/web-archiving-stacks` to `/web-archiving-stacks-01`? It will involve updating the `path-index.txt` file.
 - Are there existing Ruby gems that deal with sharding files that we can reuse?
 - Are there ANY other applications that need read or read/write access to the stacks?
+- Do we ever need to update/delete files in the stacks?
 
 ## Proposal to improve CDX file storage
 
