@@ -41,6 +41,7 @@ The application logic that does the CRUD operations for this scheme will be impl
 #### Open questions
 
 - Do we want to rename the `/web-archiving-stacks` to `/web-archiving-stacks-01`? It will involve updating the `path-index.txt` file.
+- Are there existing Ruby gems that deal with sharding files that we can reuse?
 
 ## Proposal to improve CDX file storage
 
