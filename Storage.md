@@ -38,6 +38,9 @@ The application logic that does the CRUD operations for this scheme will be impl
  - create: use last partition
  - update/delete/read: use a key and probe each partition to locate the key (as a top-level folder)
 
+#### Open questions
+
+- Do we want to rename the `/web-archiving-stacks` to `/web-archiving-stacks-01`? It will involve updating the `path-index.txt` file.
 
 ## Proposal to improve CDX file storage
 
