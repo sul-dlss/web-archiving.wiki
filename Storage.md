@@ -88,3 +88,5 @@ This is an [idea from the openwayback-dev mailing list](https://groups.google.co
 - Layer 1 - this month's index
 - Layer 2 - this year's index
 - Layer 3 - the rest of the index
+
+This will require more sophisticated management of the index files, but that can be mitigated by using some existing database tool with log-structured merge-tree support (e.g., RocksDB).
