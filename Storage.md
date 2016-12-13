@@ -69,7 +69,7 @@ We will implement a decidated partition for the indices (see SAR-3338), thus we 
 
 - `/web-archiving-stacks/data/indices`
 
-This will not improve performance significantly, but it will improve the organization and keep the partition distinct (and ignorant) for the shared storage plan above. Because the sort/merge operation is heavily sequential scans of the disk, implementing faster SSD disks won't improve performance that much. On the read side, SSD disks would be faster, but speeding up the OpenWayback interface isn't in scope.
+This will not improve performance significantly, but it will improve the organization and keep the partition distinct (and ignorant) for the shared storage plan in (A). Because the sort/merge operation is heavily sequential scans of the disk, implementing faster SSD disks won't improve performance that much over Hybrid or HDD disks. On the read side, SSD disks would be faster, but speeding up the OpenWayback interface isn't in scope.
 
 ## (C) Proposal to split CDX files by collection
 
