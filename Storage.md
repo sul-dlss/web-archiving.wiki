@@ -91,7 +91,7 @@ xs048zp7815 zh439hc0988
 - How much do we expect the number of collections to grow?
 - Is the data distribution sufficiently normal? Or will we just have a few really big files and the rest small?
 
-## (D) Proposal to split CDX files by date
+## (D) Proposal to split CDX files by "log"-date
 
 This is an [idea from the openwayback-dev mailing list](https://groups.google.com/forum/#!topic/openwayback-dev/u0Iu21AdnIc). Rather than collections as in (C), we'd partition by date, e.g.,:
 
