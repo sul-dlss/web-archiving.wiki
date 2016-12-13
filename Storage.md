@@ -1,7 +1,7 @@
 ## Storage Organization
 
-- `/web-archiving-stacks/`
-  - `app/` - has some JAR files, not sure if used
+- `/web-archiving-stacks/` - NFS mount
+  - `app/` - has some JAR files, not sure if used ???
   - `data/`
     - `collections/` - contains WARC files
     - `indices/` - contains CDX files
@@ -12,14 +12,15 @@
       - `path_working/` - contains pipeline path data per druid
     - `tmp/`
 
-- `/web-archiving-stage`
-  - `app` - ???
-  - `jobs` - Holds Heritrix output
-  - `lockss` - ???
-  - `seed` - ???
-  - `tmp`
+- `/web-archiving-stage` - NFS mount (note that "stage" means staging data, not our "stage" environment)
+  - `app/` - has some JAR files, not sure if used ???
+  - `jobs/` - Holds Heritrix output
+  - `lockss/` - ???
+  - `seed/` - ???
+  - `tmp/`
 
-The wayback* and was-robots* VMs both mount the `/web-archiving-stacks`, and only the was-robots* VMs mount the `/web-archiving-stage` (is this true?).
+The wayback* and was-robots* VMs both mount `/web-archiving-stacks`.
+Only the was-robots* VMs mount `/web-archiving-stage` (is this true?).
 
 ## Proposal to extend WARC file storage
 
