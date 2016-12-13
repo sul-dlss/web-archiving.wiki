@@ -22,7 +22,7 @@
 The wayback* and was-robots* VMs both mount `/web-archiving-stacks`.
 Only the was-robots* VMs mount `/web-archiving-stage` (is this true?).
 
-## Proposal to extend WARC file storage
+## (A) Proposal to extend WARC file storage
 
 We will implement a storage plan that uses relatively small (~10TB) NFS mounts that, as a collection, will hold all the WARC files.
 
@@ -56,6 +56,26 @@ The guidelines from SDR is to add another partition when the latest partition is
 - Are there ANY other applications that need read or read/write access to the stacks?
 - Do we ever need to update/delete files in the stacks?
 
-## Proposal to improve CDX file storage
+## (B) Proposal to improve CDX file storage
 
 We will implement a decidated partition for the indices (see SAR-3338). This will not improve performance significantly, but it will improve the organization and keep the partition distinct (and ignorant) for the shared storage plan above.
+
+## (C) Proposal to split CDX files
+
+OpenWayback has a [`WatchedCDXSource` facility](https://github.com/iipc/openwayback/wiki/WatchedCDXSource:-Dynamically-Adding-CDX-Indexes) for dynamically monitoring a folder for multiple CDX files. Rather than one big CDX file, we will implement several smaller CDX files partitioned by collection druid.
+
+There are currently 26 collections and we don't anticipate it growing more than a few hundred. Here are all the accessioned collections as of 12/12/16:
+
+```
+bp350ns9783 cr827qv5481 ct981gp6651 dd229dt6421 fj976ng3949 jr020vk9176
+jr718nx9401 jt898xc8096 kb263cw9779 kh149kf8484 kz219qj4741 mk656nf8485
+mm553tf6423 nd454jc5512 ny668qj7064 pr667nx7047 qc398by6897 qf441zz1840
+rt529ft9258 tf197ww0897 tr960gh0976 wk956yb8565 wx013sp9826 xq062nv6119
+xs048zp7815 zh439hc0988
+```
+
+#### Open questions
+
+- How much slower will SWAP be having to search through O(10) CDX files?
+- How much do we expect the number of collections to grow?
+- Is the data distribution sufficiently normal? Or will we just have a few really big files and the rest small?
