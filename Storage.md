@@ -27,6 +27,8 @@ The `wayback*` and `was-robots*` VMs both mount `/web-archiving-stacks`.
 - Do only the was-robots* VMs mount `/web-archiving-stage`?
 - Do we need the `app/` folders? There's code in there but not clear whether it's used
 
+# Proposals for development
+
 ## (A) Proposal to extend WARC file storage
 
 We will implement a storage plan that uses relatively small (~10TB) NFS mounts that, as a collection, will hold all the WARC files.
