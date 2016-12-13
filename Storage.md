@@ -65,7 +65,11 @@ The guidelines from SDR is to add another partition when the latest partition is
 
 ## (B) Proposal to improve CDX file storage
 
-We will implement a decidated partition for the indices (see SAR-3338). This will not improve performance significantly, but it will improve the organization and keep the partition distinct (and ignorant) for the shared storage plan above. Because the sort/merge operation is heavily sequential scans of the disk, implementing faster SSD disks won't improve performance that much. On the read side, SSD disks would be faster, but speeding up the OpenWayback interface isn't in scope.
+We will implement a decidated partition for the indices (see SAR-3338), thus we will have a new 1TB NFS mount:
+
+- `/web-archiving-stacks/data/indices`
+
+This will not improve performance significantly, but it will improve the organization and keep the partition distinct (and ignorant) for the shared storage plan above. Because the sort/merge operation is heavily sequential scans of the disk, implementing faster SSD disks won't improve performance that much. On the read side, SSD disks would be faster, but speeding up the OpenWayback interface isn't in scope.
 
 ## (C) Proposal to split CDX files by collection
 
