@@ -96,4 +96,4 @@ This is an [idea from the openwayback-dev mailing list](https://groups.google.co
 - Layer 2 - this year's index
 - Layer 3 - the rest of the index
 
-This will require more sophisticated management of the index files, but that can be mitigated by using some existing database tool with log-structured merge-tree support (e.g., RocksDB).
+This has the benefit of making all search queries use no more than 4 CDX files. This will require, however, more sophisticated management of the index files. That can be mitigated by using an existing database tool with log-structured merge-tree support (e.g., RocksDB) -- basically, something that can roll up the data from 0 -> 1 -> 2 -> 3.
