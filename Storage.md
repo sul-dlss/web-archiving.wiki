@@ -79,3 +79,12 @@ xs048zp7815 zh439hc0988
 - How much slower will SWAP be having to search through O(10) CDX files?
 - How much do we expect the number of collections to grow?
 - Is the data distribution sufficiently normal? Or will we just have a few really big files and the rest small?
+
+## (D) Proposal to split CDX files by date
+
+This is an [idea from the openwayback-dev mailing list](https://groups.google.com/forum/#!topic/openwayback-dev/u0Iu21AdnIc). Rather than collections as in (C), we'd partition by date, e.g.,:
+
+- Layer 0 - today's index
+- Layer 1 - this month's index
+- Layer 2 - this year's index
+- Layer 3 - the rest of the index
