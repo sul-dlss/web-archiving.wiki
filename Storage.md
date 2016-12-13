@@ -19,8 +19,13 @@
   - `seed/` - ???
   - `tmp/`
 
-The wayback* and was-robots* VMs both mount `/web-archiving-stacks`.
-Only the was-robots* VMs mount `/web-archiving-stage` (is this true?).
+The `wayback*` and `was-robots*` VMs both mount `/web-archiving-stacks`.
+
+#### Open questions
+
+- Do we need to cleanout `cdx_working/` and `path_working/`?
+- Do only the was-robots* VMs mount `/web-archiving-stage`?
+- Do we need the `app/` folders? There's code in there but not clear whether it's used
 
 ## (A) Proposal to extend WARC file storage
 
