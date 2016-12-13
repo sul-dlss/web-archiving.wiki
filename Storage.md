@@ -60,7 +60,7 @@ The guidelines from SDR is to add another partition when the latest partition is
 
 We will implement a decidated partition for the indices (see SAR-3338). This will not improve performance significantly, but it will improve the organization and keep the partition distinct (and ignorant) for the shared storage plan above.
 
-## (C) Proposal to split CDX files
+## (C) Proposal to split CDX files by collection
 
 OpenWayback has a [`WatchedCDXSource` facility](https://github.com/iipc/openwayback/wiki/WatchedCDXSource:-Dynamically-Adding-CDX-Indexes) for dynamically monitoring a folder for multiple CDX files. Rather than one big CDX file, we will implement several smaller CDX files partitioned by collection druid.
 
