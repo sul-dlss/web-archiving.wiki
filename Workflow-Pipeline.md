@@ -1,5 +1,3 @@
-## Workflows
-
 See the [developer documentation in Consul](https://consul.stanford.edu/display/WARC/Web+Archiving+Development+Documentation) for the details on our workflows.
 
 ## (A) Proposal to make CDX merge step asynchronous
