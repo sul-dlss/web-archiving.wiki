@@ -76,7 +76,7 @@ and a snippet from the XSLT:
 
 #### Open questions
 
-- Do we want to rename the `/web-archiving-stacks` to `/web-archiving-stacks-01`? It will involve updating the `path-index.txt` file.
+- Do we want to rename the `/web-archiving-stacks` to `/web-archiving-stacks-01`? It will involve updating the `path-index.txt` file, and remediating the DOR objects if we want to have the `contentMetadata/@stacks` metadata correct.
 - Are there existing Ruby gems that deal with sharding files that we can reuse?
 - Are there ANY other applications that need read or read/write access to the stacks?
 - Do we ever need to update/delete files in the stacks?
