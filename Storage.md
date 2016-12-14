@@ -56,7 +56,7 @@ Over time, when space is needed, we will:
 
 The guidelines from SDR is to add another partition when the latest partition is at 75% capacity. This allows for updates in place.
 
-Note that DOR's common-accessioning's `shelve` step uses `contentMetadata` XML to determine where to shelve the item (it does it by collection druid and then item druid). This is hardcoded in two XSLT files -- one for [public](https://github.com/sul-dlss/was_robot_suite/blob/master/template/wasCrawlPreassembly/contentMetadata_public.xslt#L7-L9) and another for [dark](https://github.com/sul-dlss/was_robot_suite/blob/master/template/wasCrawlPreassembly/contentMetadata_dark.xslt#L7-L9).
+Note that DOR's common-accessioning's `shelve` step [uses `contentMetadata` XML] to determine where to shelve the item (it does it by collection druid and then item druid). This is hardcoded in two XSLT files -- one for [public](https://github.com/sul-dlss/was_robot_suite/blob/master/template/wasCrawlPreassembly/contentMetadata_public.xslt#L7-L9) and another for [dark](https://github.com/sul-dlss/was_robot_suite/blob/master/template/wasCrawlPreassembly/contentMetadata_dark.xslt#L7-L9).
 
 An example of the content metadata:
 
