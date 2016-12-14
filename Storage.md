@@ -56,7 +56,23 @@ Over time, when space is needed, we will:
 
 The guidelines from SDR is to add another partition when the latest partition is at 75% capacity. This allows for updates in place.
 
-Note that DOR's common-accessioning's `shelve` step uses `contentMetadata` XML to determine where to shelve the item.
+Note that DOR's common-accessioning's `shelve` step uses `contentMetadata` XML to determine where to shelve the item (it does it by collection druid and then item druid). This is hardcoded in two XSLT files -- one for [public](https://github.com/sul-dlss/was_robot_suite/blob/master/template/wasCrawlPreassembly/contentMetadata_public.xslt#L7-L9) and another for [dark](https://github.com/sul-dlss/was_robot_suite/blob/master/template/wasCrawlPreassembly/contentMetadata_dark.xslt#L7-L9).
+
+An example of the content metadata:
+
+```xml
+<contentMetadata type="file" stacks="/web-archiving-stacks/data/collections/kh149kf8484" id="druid:pf139tj8228">
+ ...
+</contentMetadata>
+```
+
+and a snippet from the XSLT:
+
+```xml
+     <xsl:attribute name="stacks">
+        <xsl:value-of select="concat('/web-archiving-stacks/data/collections/',collectionId)"/>
+     </xsl:attribute>
+```
 
 #### Open questions
 
@@ -64,7 +80,7 @@ Note that DOR's common-accessioning's `shelve` step uses `contentMetadata` XML t
 - Are there existing Ruby gems that deal with sharding files that we can reuse?
 - Are there ANY other applications that need read or read/write access to the stacks?
 - Do we ever need to update/delete files in the stacks?
-- How do we need to change DOR common-accessioning to shelve to the correct stacks mount?
+- How can we change the contentMetadata generator to use the appropriate stacks volume?
 
 ## (B) Proposal to improve CDX file storage
 
