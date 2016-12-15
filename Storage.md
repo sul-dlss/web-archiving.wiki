@@ -19,7 +19,7 @@
   - `seed/` - ???
   - `tmp/`
 
-The `wayback*` and `was-robots*` VMs both mount `/web-archiving-stacks`.
+The `wayback*`, `sul-robots*` (for common-accessioning), and `was-robots*` VMs both mount `/web-archiving-stacks`.
 
 #### Open questions
 
