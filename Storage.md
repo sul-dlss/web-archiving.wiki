@@ -83,6 +83,7 @@ and a snippet from the XSLT:
 - Are there ANY other applications that need read or read/write access to the stacks?
 - Do we ever need to update/delete files in the stacks?
 - How can we change the contentMetadata generator to use the appropriate stacks volume?
+- How will this align with the `/stacks` approach (which is TBD)?
 
 ## (B) Proposal to improve CDX file storage
 
