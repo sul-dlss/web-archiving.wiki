@@ -88,6 +88,7 @@ and a snippet from the XSLT:
 - Can we push back up the chain to implement this at the system level (e.g., ZFS, GlusterFS, HDFS)?
 - Why don't we use `/stacks` for all the WARCs?
 - Can we swag a proposal for a shared storage solution at the system level vs the application level?
+- What about a Storage Web Service that generically solves a repo-based read/write file service?
 
 ## (B) Proposal to improve CDX file storage
 
