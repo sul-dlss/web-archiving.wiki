@@ -10,7 +10,7 @@ The implications on SWAP (OpenWayback) is that new items will only be visible in
 
 #### Open questions
 
-- The `cdx_working/` folder currently is *HUGE* (~300GB). We will need to clean that up, and/or be specific about where the CDX files that the merge step needs to work on are located.
+- ???
 
 ## (B) Proposal to split CDX files by collection
 
