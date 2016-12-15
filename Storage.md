@@ -15,7 +15,7 @@
 - `/web-archiving-stage` - NFS mount (note that "stage" means staging data, not our "stage" environment)
   - `app/` - has some JAR files, not sure if used ???
   - `jobs/` - Holds Heritrix output
-  - `lockss/` - ???
+  - `lockss/` - from one-time project, may not be needed anymore
   - `seed/` - ???
   - `tmp/`
 
