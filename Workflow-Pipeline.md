@@ -48,7 +48,7 @@ xs048zp7815 zh439hc0988
 - How much do we expect the number of collections to grow?
 - Is the data distribution sufficiently normal? Or will we just have a few really big files and the rest small?
 
-## (C) Proposal to split CDX files by "log"-date
+## AGREED: (C) Proposal to split CDX files by "log"-date
 
 This is an [idea from the openwayback-dev mailing list](https://groups.google.com/forum/#!topic/openwayback-dev/u0Iu21AdnIc). Rather than collections as in (C), we'd partition by date, e.g.,:
 
@@ -76,4 +76,5 @@ This has the benefit of making all search queries use no more than 4 CDX files. 
 
 #### Open questions
 
-- How would we implement the data rollup?
+- How would we implement the data rollup? We could do this via cron and use a time-based approach.
+- How do we need to change the robot step to see the new level 0 file?
