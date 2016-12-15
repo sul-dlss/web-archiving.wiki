@@ -76,5 +76,5 @@ This has the benefit of making all search queries use no more than 4 CDX files. 
 
 #### Open questions
 
-- How would we implement the data rollup? We could do this via cron and use a time-based approach.
+- How would we implement the data rollup? We could do this via cron and use a time-based approach (needs more specifics).
 - How do we need to change the robot step to see the new level 0 file?
