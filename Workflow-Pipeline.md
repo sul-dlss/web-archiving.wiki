@@ -1,5 +1,7 @@
 See the [developer documentation in Consul](https://consul.stanford.edu/display/WARC/Web+Archiving+Development+Documentation) for the details on our workflows.
 
+On 12/15, we agreed on option (C).
+
 ## (A) Proposal to make CDX merge step asynchronous
 
 Currently, for every item (druid) we have to merge the CDX files from the item's WARC files into a single master CDX index file. This master index file is very large (>100GB) and the step take a significant amount of time.
