@@ -80,13 +80,14 @@ and a snippet from the XSLT:
 
 - Do we want to rename the `/web-archiving-stacks` to `/web-archiving-stacks-01`? It will involve updating the `path-index.txt` file, and remediating the DOR objects if we want to have the `contentMetadata/@stacks` metadata correct.
 - Are there existing Ruby gems that deal with sharding files that we can reuse?
-- Are there ANY other applications that need read or read/write access to the stacks?
+- Are there ANY other applications that need read or read/write access to the stacks (or web archiving stacks)?
 - Do we ever need to update/delete files in the stacks?
 - How can we change the contentMetadata generator to use the appropriate stacks volume?
 - How will this align with the `/stacks` approach (which is TBD)?
 - Can we reuse or version the Moab::StorageRepository class in the moab-versioning gem?
 - Can we push back up the chain to implement this at the system level (e.g., ZFS, GlusterFS, HDFS)?
 - Why don't we use `/stacks` for all the WARCs?
+- Can we swag a proposal for a shared storage solution at the system level vs the application level?
 
 ## (B) Proposal to improve CDX file storage
 
