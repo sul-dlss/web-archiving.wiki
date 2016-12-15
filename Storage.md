@@ -85,6 +85,7 @@ and a snippet from the XSLT:
 - How can we change the contentMetadata generator to use the appropriate stacks volume?
 - How will this align with the `/stacks` approach (which is TBD)?
 - Can we reuse or version the Moab::StorageRepository class in the moab-versioning gem?
+- Can we push back up the chain to implement this at the file-system level (e.g., ZFS, GlusterFS)?
 
 ## (B) Proposal to improve CDX file storage
 
