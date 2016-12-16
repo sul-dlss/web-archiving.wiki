@@ -96,27 +96,52 @@ and a snippet from the XSLT:
 - Can we reuse or version the Moab::StorageRepository class in the moab-versioning gem?
 - Why don't we use `/stacks` for all the WARCs?
 
-## (B) Sharding of data files at application-level
+## (B) Distributed file system at system-level, with alternate access at application-level
 
-TBD
+This would implement a distributed file system at the system-level that would change how the API of how applications read/write data.
 
-- Are there existing Ruby gems that deal with sharding files that we can reuse?
+There are a variety of open-source solutions, such as HDFS (Hadoop), and vendor products, like [Amazon S3](https://aws.amazon.com/getting-started/projects/migrate-petabyte-scale-data/)
 
-## (C) Virtual mount at system-level
+Details forthcoming...
 
-TBD
+#### Costs
 
-## (D) Distributed file system at system-level
+- We would manage our own storage clusters and software on an ongoing basis.
+- Applications would need to use the storage API, not a filesystem. (Need to verify this?)
 
-TBD
+#### Open questions
 
 - What about a Storage Web Service that generically solves a repo-based read/write file service?
 
+## (C) File-based sharding at application-level
+
+This is similar to (B) but would be at the file-level, not at the block-level as in a distributed file system. The difference here is that we could develop our own software to implement this and not use an existing software package.
+
+#### Costs
+
+- Similar to (B). Details forthcoming...
+
+#### Open questions
+
+- Are there existing Ruby gems that deal with sharding files that we can reuse?
+
+## (D) Virtual mount at system-level
+
+This would implement a hardware or system-level solution to make very large "virtual" mounts. Vendors have solutions that provide multi-PB volumes, for example, [NetApp has an "infinite volume"](https://library.netapp.com/ecmdocs/ECMP1368017/html/GUID-09E4F8FA-92D1-4746-BCC1-F6EBDB8B9A62.html) offering.
+
+Applications would simply use the filesystem as-is.
+
+- Details forthcoming...
+
+#### Costs
+
+- Most likely this would be a vendor solution that would cost money.
+
 # Storage of CDX index files
 
-## AGREED: Isolate index file partition
+## AGREED: Isolate index files
 
-We will implement a decidated partition for the indices (see SAR-3338), thus we will have a new 1TB NFS mount:
+We will implement a decidated NFS mount partition for the indices (see SAR-3338), thus we will have a new 1TB NFS mount:
 
 - `/web-archiving-stacks/data/indices`
 
