@@ -3,7 +3,7 @@ This document discusses storage organization for Web Archiving, and has proposal
 # Storage Organization
 
 - `/web-archiving-stacks/` - NFS mount
-  - `app/` - has some JAR files, not sure if used ???
+  - `app/` - has some JAR files, see Issue [#21](https://github.com/sul-dlss/web-archiving/issues/21)
   - `data/`
     - `collections/` - contains WARC files
     - `indices/` - contains CDX files
@@ -15,7 +15,7 @@ This document discusses storage organization for Web Archiving, and has proposal
     - `tmp/`
 
 - `/web-archiving-stage` - NFS mount (note that "stage" means staging data, not our "stage" environment)
-  - `app/` - has some JAR files, not sure if used ???
+  - `app/` - has some JAR files, see Issue [#21](https://github.com/sul-dlss/web-archiving/issues/21)
   - `jobs/` - Holds Heritrix output
   - `lockss/` - from one-time project, may not be needed anymore
   - `seed/` - ???
