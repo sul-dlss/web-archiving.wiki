@@ -107,7 +107,7 @@ Details forthcoming...
 #### Costs
 
 - We would manage our own storage clusters and software on an ongoing basis.
-- Applications would need to use the storage API, not a filesystem. (Need to verify this?)
+- Applications would need to use the storage API, not a filesystem. (Need to verify this as there might be FUSE solutions?)
 
 #### Open questions
 
