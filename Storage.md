@@ -1,4 +1,4 @@
-## Storage Organization
+# Storage Organization
 
 - `/web-archiving-stacks/` - NFS mount
   - `app/` - has some JAR files, not sure if used ???
@@ -20,16 +20,16 @@
   - `tmp/`
 
 The `wayback*`, `sul-robots*` (for common-accessioning), and `was-robots*` VMs both mount `/web-archiving-stacks`.
+Only the was-robots* VMs mount `/web-archiving-stage`.
 
 #### Open questions
 
 - Do we need to cleanout `cdx_working/` and `path_working/`?
-- Do only the was-robots* VMs mount `/web-archiving-stage`?
 - Do we need the `app/` folders? There's code in there but not clear whether it's used
 
-# Proposals for development
+# Storage for WARC files
 
-## (A) Proposal to extend WARC file storage
+## (A) Proposal to extend WARC file storage at application-layer
 
 We will implement a storage plan that uses relatively small (~10TB) NFS mounts that, as a collection, will hold all the WARC files.
 
@@ -90,7 +90,9 @@ and a snippet from the XSLT:
 - Can we swag a proposal for a shared storage solution at the system level vs the application level?
 - What about a Storage Web Service that generically solves a repo-based read/write file service?
 
-## (B) Proposal to improve CDX file storage
+# Storage of CDX index files
+
+## AGREED: Isolate index file partition
 
 We will implement a decidated partition for the indices (see SAR-3338), thus we will have a new 1TB NFS mount:
 
