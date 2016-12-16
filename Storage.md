@@ -81,23 +81,27 @@ and a snippet from the XSLT:
      </xsl:attribute>
 ```
 
+#### Costs
+
+- This is a custom application-level solution that requires a non-trivial amount of developer effort.
+- The implementation may not be reusable for other and/or future applications. It would be extra cost for us to design and develop a more generic solution at the application-level as other applications, like stacks and SDR, have differing requirements.
+- There are several limitations to this approach, such as hardcoding data locations in `contentMetadata`, which may make moving to a different implementation later more difficult.
+
 #### Open questions
 
 - Do we want to rename the `/web-archiving-stacks` to `/web-archiving-stacks-01`? It will involve updating the `path-index.txt` file, and remediating the DOR objects if we want to have the `contentMetadata/@stacks` metadata correct.
-- Are there existing Ruby gems that deal with sharding files that we can reuse?
-- Are there ANY other applications that need read or read/write access to the stacks (or web archiving stacks)?
+- Are there ANY other applications that need read or read/write access to the web archiving stacks?
 - Do we ever need to update/delete files in the stacks?
-- How can we change the contentMetadata generator to use the appropriate stacks volume?
+- How can we change the contentMetadata generator to use the appropriate stacks volume? What if we need to reorganize partitions later?
 - How will this align with the `/stacks` approach (which is TBD)?
 - Can we reuse or version the Moab::StorageRepository class in the moab-versioning gem?
-- Can we push back up the chain to implement this at the system level (e.g., ZFS, GlusterFS, HDFS)?
 - Why don't we use `/stacks` for all the WARCs?
-- Can we swag a proposal for a shared storage solution at the system level vs the application level?
-- What about a Storage Web Service that generically solves a repo-based read/write file service?
 
 ## (B) Sharding of data files at application-level
 
 TBD
+
+- Are there existing Ruby gems that deal with sharding files that we can reuse?
 
 ## (C) Virtual mount at system-level
 
@@ -106,6 +110,8 @@ TBD
 ## (D) Distributed file system at system-level
 
 TBD
+
+- What about a Storage Web Service that generically solves a repo-based read/write file service?
 
 # Storage of CDX index files
 
