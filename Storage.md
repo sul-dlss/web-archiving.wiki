@@ -26,9 +26,9 @@ Only the was-robots* VMs mount `/web-archiving-stage`.
 
 # Storage for WARC files
 
-We have several proposals her for how we can increase the storage of the WARC files. Currently we have 200k WARC files taking ~25TB on a single NFS mount (namely, `/web-archiving-stacks/data/collections`), the content is expected to grow at ~5TB a year. The current implementation hardcodes or configures the location of the stacks as a single directory.
+In December 2016, we developed several proposals for how we can increase the storage of the WARC files. Currently we have 200k WARC files taking ~25TB on a single NFS mount (namely, `/web-archiving-stacks/data/collections`), the content is expected to grow at ~5TB a year. The current implementation hardcodes or configures the location of the stacks as a single directory. We've verified with systeam that we currently have a limitation on our NFS mounts to tens of TB.
 
-Note that DOR stacks has a similar problem with the current limits of network volumes maxing out at tens of TB. SDR also has this problem and they developed custom (i.e., not reusable) application-level code to implement a scheme similar to (A) below.
+It's important to note that DOR stacks has a similar problem with the current limits of network volumes maxing out at tens of TB. SDR also has this problem and they developed custom (i.e., not reusable) application-level code to implement a scheme similar to (A) below.
 
 There may be other applications that need more than 50TB of storage, and we try to weigh the costs of developing a solution at the application-level vs. the system-level.
 
@@ -48,16 +48,16 @@ The implications of this is that the `path-index.txt` file which maps WARC files
 The application logic that does the CRUD operations for this scheme will be implemented as an open-source Ruby gem so that it may be shared with other projects. We will follow the logic in the SDR preservation core code (specifically, [Moab's `StorageRepository`](https://github.com/sul-dlss/moab-versioning/blob/master/lib/moab/storage_repository.rb#L22)), that is, roughly:
 
  - config: list all partitions in the repository
- - create: use last partition (assumed to have free space)
+ - create: use last partition (*assumes* to have free space)
  - read: use a key and probe each partition to locate the key (as a top-level folder)
- - update: find the folder, and update in place (assumes to have free space)
+ - update: find the folder, and update in place (*assumes* to have free space)
  - delete: find the folder, and delete in place
 
-Over time, when space is needed, we will:
+Over time, when space is needed, we would:
 
- - create the new partition
- - update the configuration to list that storage partition in the repository
- - restart applications
+1. create the new partition
+2. update the configuration to list that storage partition in the repository
+3. restart applications
 
 The guidelines from SDR is to add another partition when the latest partition is at 75% capacity. This allows for updates in place.
 
