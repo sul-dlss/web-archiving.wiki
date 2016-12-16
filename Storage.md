@@ -26,9 +26,9 @@ Only the was-robots* VMs mount `/web-archiving-stage`.
 
 # Storage for WARC files
 
-We have several proposals her for how we can increase the storage of the WARC files. Currently we have 200k WARC files taking ~25TB on a single NFS mount (namely, `/web-archiving-stacks/data/collections`), the content is expected to grow at ~5TB a year.
+We have several proposals her for how we can increase the storage of the WARC files. Currently we have 200k WARC files taking ~25TB on a single NFS mount (namely, `/web-archiving-stacks/data/collections`), the content is expected to grow at ~5TB a year. The current implementation hardcodes or configures the location of the stacks as a single directory.
 
-Note that DOR stacks has a similar problem with the current limits of network volumes maxing out at ~50TB. SDR also has this problem and they developed custom application-level code to implement a scheme similar to (A) below.
+Note that DOR stacks has a similar problem with the current limits of network volumes maxing out at tens of TB. SDR also has this problem and they developed custom (i.e., not reusable) application-level code to implement a scheme similar to (A) below.
 
 There may be other applications that need more than 50TB of storage, and we try to weigh the costs of developing a solution at the application-level vs. the system-level.
 
@@ -93,7 +93,6 @@ and a snippet from the XSLT:
 - Are there ANY other applications that need read or read/write access to the web archiving stacks?
 - Do we ever need to update/delete files in the stacks?
 - How can we change the contentMetadata generator to use the appropriate stacks volume? What if we need to reorganize partitions later?
-- How will this align with the `/stacks` approach (which is TBD)?
 - Can we reuse or version the Moab::StorageRepository class in the moab-versioning gem?
 - Why don't we use `/stacks` for all the WARCs?
 
