@@ -119,7 +119,9 @@ This is similar to (B) but would be at the file-level, not at the block-level as
 
 #### Costs
 
-- Similar to (B). Details forthcoming...
+- Similar to (B). 
+
+More details forthcoming...
 
 #### Open questions
 
@@ -131,11 +133,13 @@ This would implement a hardware or system-level solution to make very large "vir
 
 Applications would simply use the filesystem as-is.
 
-- Details forthcoming...
+Details forthcoming...
 
 #### Costs
 
-- Most likely this would be a vendor solution that would cost money.
+- Most likely this would be a vendor solution that would cost money and require systeam to manage.
+
+Details forthcoming...
 
 # Storage of CDX index files
 
