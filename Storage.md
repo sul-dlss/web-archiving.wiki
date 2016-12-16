@@ -29,9 +29,15 @@ Only the was-robots* VMs mount `/web-archiving-stage`.
 
 # Storage for WARC files
 
-## (A) Proposal to extend WARC file storage at application-layer
+We have several proposals her for how we can increase the storage of the WARC files. Currently we have 200k WARC files taking ~25TB on a single NFS mount (namely, `/web-archiving-stacks/data/collections`), the content is expected to grow at ~5TB a year.
 
-We will implement a storage plan that uses relatively small (~10TB) NFS mounts that, as a collection, will hold all the WARC files.
+Note that DOR stacks has a similar problem with the current limits of network volumes maxing out at ~50TB. SDR also has this problem and they developed custom application-level code to implement a scheme similar to (A) below.
+
+There may be other applications that need more than 50TB of storage, and we try to weigh the costs of developing a solution at the application-level vs. the system-level.
+
+## (A) Sequential multi-volume storage at application-level
+
+This proposal would implement a storage plan at the application-layer that uses relatively small (~10TB) NFS mounts that, as a collection, will hold all the WARC files.
 
 - `/web-archiving-stacks-01/data`
 - `/web-archiving-stacks-02/data`
@@ -39,6 +45,8 @@ We will implement a storage plan that uses relatively small (~10TB) NFS mounts t
 - ...
 
 The implications of this is that the `path-index.txt` file which maps WARC files into file system locations will need to accomodate the multiple partitions. Also the common-accessioning shelving mechanism will need to accomodate the multiple partitions, as will any other robot code that reads from the web archiving stacks.
+
+#### Application logic
 
 The application logic that does the CRUD operations for this scheme will be implemented as an open-source Ruby gem so that it may be shared with other projects. We will follow the logic in the SDR preservation core code (specifically, [Moab's `StorageRepository`](https://github.com/sul-dlss/moab-versioning/blob/master/lib/moab/storage_repository.rb#L22)), that is, roughly:
 
@@ -89,6 +97,18 @@ and a snippet from the XSLT:
 - Why don't we use `/stacks` for all the WARCs?
 - Can we swag a proposal for a shared storage solution at the system level vs the application level?
 - What about a Storage Web Service that generically solves a repo-based read/write file service?
+
+## (B) Sharding of data files at application-level
+
+TBD
+
+## (C) Virtual mount at system-level
+
+TBD
+
+## (D) Distributed file system at system-level
+
+TBD
 
 # Storage of CDX index files
 
