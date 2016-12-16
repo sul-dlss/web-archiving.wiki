@@ -1,3 +1,5 @@
+This document discusses storage organization for Web Archiving, and has proposals for development to improve the storage for WARC data and CDX index files.
+
 # Storage Organization
 
 - `/web-archiving-stacks/` - NFS mount
