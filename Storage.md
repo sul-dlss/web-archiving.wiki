@@ -24,11 +24,6 @@ This document discusses storage organization for Web Archiving, and has proposal
 The `wayback*`, `sul-robots*` (for common-accessioning), and `was-robots*` VMs both mount `/web-archiving-stacks`.
 Only the was-robots* VMs mount `/web-archiving-stage`.
 
-#### Open questions
-
-- Do we need to cleanout `cdx_working/` and `path_working/`?
-- Do we need the `app/` folders? There's code in there but not clear whether it's used
-
 # Storage for WARC files
 
 We have several proposals her for how we can increase the storage of the WARC files. Currently we have 200k WARC files taking ~25TB on a single NFS mount (namely, `/web-archiving-stacks/data/collections`), the content is expected to grow at ~5TB a year.
