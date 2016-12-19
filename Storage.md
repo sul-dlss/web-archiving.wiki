@@ -36,9 +36,9 @@ There may be other applications that need more than 50TB of storage, and we try 
 
 This proposal would implement a storage plan at the application-layer that uses relatively small (~10TB) NFS mounts that, as a collection, will hold all the WARC files.
 
-- `/web-archiving-stacks-01/data`
-- `/web-archiving-stacks-02/data`
-- `/web-archiving-stacks-03/data`
+- `/web-archiving-stacks/data/disk01`
+- `/web-archiving-stacks/data/disk02`
+- `/web-archiving-stacks/data/disk03`
 - ...
 
 The implications of this is that the `path-index.txt` file which maps WARC files into file system locations will need to accomodate the multiple partitions. Also the common-accessioning shelving mechanism will need to accomodate the multiple partitions, as will any other robot code that reads from the web archiving stacks.
@@ -47,11 +47,11 @@ The implications of this is that the `path-index.txt` file which maps WARC files
 
 The application logic that does the CRUD operations for this scheme will be implemented as an open-source Ruby gem so that it may be shared with other projects. We will follow the logic in the SDR preservation core code (specifically, [Moab's `StorageRepository`](https://github.com/sul-dlss/moab-versioning/blob/master/lib/moab/storage_repository.rb#L22)), that is, roughly:
 
- - config: list all partitions in the repository
- - create: use last partition (*assumes* to have free space)
- - read: use a key and probe each partition to locate the key (as a top-level folder)
- - update: find the folder, and update in place (*assumes* to have free space)
- - delete: find the folder, and delete in place
+ - **config**: list all partitions in the repository
+ - **create**: use last partition (*assumes* to have free space)
+ - **find**: use a key and probe each partition to locate the key (as a top-level folder)
+ - **update**: find the folder, and update in place (*assumes* to have free space)
+ - **delete**: find the folder, and delete in place
 
 Over time, when space is needed, we would:
 
@@ -89,7 +89,7 @@ and a snippet from the XSLT:
 
 #### Open questions
 
-- Do we want to rename the `/web-archiving-stacks` to `/web-archiving-stacks-01`? It will involve updating the `path-index.txt` file, and remediating the DOR objects if we want to have the `contentMetadata/@stacks` metadata correct.
+- Do we want to rename the `/web-archiving-stacks/data/` to `/web-archiving-stacks/data/disk01/`? It will involve updating the `path-index.txt` file, and remediating the DOR objects if we want to have the `contentMetadata/@stacks` metadata correct.
 - Are there ANY other applications that need read or read/write access to the web archiving stacks?
 - Do we ever need to update/delete files in the stacks?
 - How can we change the contentMetadata generator to use the appropriate stacks volume? What if we need to reorganize partitions later?
