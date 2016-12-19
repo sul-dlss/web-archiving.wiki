@@ -150,3 +150,7 @@ We will implement a decidated NFS mount partition for the indices (see Issue [#2
 - `/web-archiving-stacks/data/indices`
 
 This will not improve performance significantly, but it will improve the organization and keep the partition distinct (and ignorant) for the shared storage plan in (A). Because the sort/merge operation is heavily sequential scans of the disk, implementing faster SSD disks won't improve performance that much over Hybrid or HDD disks. On the read side, SSD disks would be faster, but speeding up the OpenWayback interface isn't in scope.
+
+#### Costs
+
+- This is systeam work with no changes to the application-level.
