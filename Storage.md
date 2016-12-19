@@ -145,7 +145,7 @@ Details forthcoming...
 
 ## AGREED: Isolate index files
 
-We will implement a decidated NFS mount partition for the indices (see SAR-3338), thus we will have a new 1TB NFS mount:
+We will implement a decidated NFS mount partition for the indices (see Issue [#22](https://github.com/sul-dlss/web-archiving/issues/22)), thus we will have a new 1TB NFS mount:
 
 - `/web-archiving-stacks/data/indices`
 
