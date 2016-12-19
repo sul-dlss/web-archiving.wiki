@@ -27,7 +27,7 @@ This document discusses storage organization for Web Archiving, and has proposal
 The `wayback*`, `sul-robots*` (for common-accessioning), and `was-robots*` VMs both mount `/web-archiving-stacks`.
 Only the was-robots* VMs mount `/web-archiving-stage`.
 
-# Storage for WARC files
+# Storage for WARC data files
 
 In December 2016, we developed several proposals for how we can increase the storage of the WARC files. Currently we have 200k WARC files taking ~25TB on a single NFS mount (namely, `/web-archiving-stacks/data/collections`), the content is expected to grow at ~5TB a year. The current implementation hardcodes or configures the location of the stacks as a single directory. We've verified with systeam that we currently have a limitation on our NFS mounts to tens of TB.
 
