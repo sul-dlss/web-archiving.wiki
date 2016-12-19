@@ -1,7 +1,7 @@
 This document discusses storage organization for Web Archiving, and has proposals for development to improve the storage for:
 
-- [WARC data files](https://github.com/sul-dlss/web-archiving/wiki/Storage#storage-of-warc-data-files)
-- [CDX index files](https://github.com/sul-dlss/web-archiving/wiki/Storage#storage-of-cdx-index-files)
+- [WARC data files](https://github.com/sul-dlss/web-archiving/wiki/Storage#storage-for-warc-data-files)
+- [CDX index files](https://github.com/sul-dlss/web-archiving/wiki/Storage#storage-for-cdx-index-files)
 
 # Storage Organization
 
@@ -144,7 +144,7 @@ Details forthcoming...
 
 Details forthcoming...
 
-# Storage of CDX index files
+# Storage for CDX index files
 
 ## AGREED: Isolate index files
 
