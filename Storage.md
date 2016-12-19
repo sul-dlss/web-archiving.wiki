@@ -103,7 +103,7 @@ and a snippet from the XSLT:
 
 This would implement a distributed file system at the system-level that would change how the API of how applications read/write data.
 
-There are a variety of open-source solutions, such as HDFS (Hadoop), and vendor products, like [Amazon S3](https://aws.amazon.com/getting-started/projects/migrate-petabyte-scale-data/)
+There are a variety of open-source solutions, such as HDFS (Hadoop) or [iRODS](https://irods.org/documentation/), and vendor products, like [Amazon S3](https://aws.amazon.com/getting-started/projects/migrate-petabyte-scale-data/)
 
 Details forthcoming...
 
