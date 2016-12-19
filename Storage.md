@@ -101,36 +101,21 @@ and a snippet from the XSLT:
 
 ## (B) Distributed file system at system-level, with alternate access at application-level
 
-This would implement a distributed file system at the system-level that would change how the API of how applications read/write data.
+This would implement a clustered distributed file system at the system-level that would change how the API of how applications read/write data. Most distributed files systems implement sharding at the block-level and manage free space at the node-level.
 
-There are a variety of open-source solutions, such as HDFS (Hadoop) or [iRODS](https://irods.org/documentation/), and vendor products, like [Amazon S3](https://aws.amazon.com/getting-started/projects/migrate-petabyte-scale-data/)
-
-Details forthcoming...
+There are a variety of open-source solutions, such as [HDFS (Hadoop)](https://hadoop.apache.org) or [iRODS](https://irods.org/documentation/), and vendor products, like [Amazon S3](https://aws.amazon.com/getting-started/projects/migrate-petabyte-scale-data).
 
 #### Costs
 
-- For an open source solution, we would manage our own storage clusters and software on an ongoing basis. For a vendor solution, we would need to manage that relationship.
-- Applications would need to use the storage API, not a filesystem. (Need to verify this as there might be FUSE solutions?)
+- This is a non-trivial amount of effort for both systeam and the application developers.
+- For an open source solution, we would manage our own storage clusters and software on an ongoing basis. For a vendor solution, we would need to manage that relationship and monetary costs.
+- Applications would need to use the storage API, not the native Linux filesystem. Need to verify this as there might be FUSE solutions?
 
 #### Open questions
 
-- What about a Storage Web Service that generically solves a repo-based read/write file service?
+- We could implement a middleware layer for a Storage Web Service that generically solves a repo-based read/write file service.
 
-## (C) File-based sharding at application-level
-
-This is similar to (B) but would be at the file-level, not at the block-level as in a distributed file system. The difference here is that we could develop our own software to implement this and not use an existing software package.
-
-#### Costs
-
-- Similar to (B). 
-
-More details forthcoming...
-
-#### Open questions
-
-- Are there existing Ruby gems that deal with sharding files that we can reuse?
-
-## (D) Virtual mount at system-level
+## (C) Virtual mount at system-level
 
 This would implement a hardware or system-level solution to make very large "virtual" mounts. Vendors have solutions that provide multi-PB volumes, for example, [NetApp has an "infinite volume"](https://library.netapp.com/ecmdocs/ECMP1368017/html/GUID-09E4F8FA-92D1-4746-BCC1-F6EBDB8B9A62.html) offering.
 
