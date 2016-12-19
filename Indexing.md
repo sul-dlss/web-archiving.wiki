@@ -10,10 +10,6 @@ The proposal is to implement the merge as an asynchronous process so the current
 
 The implications on SWAP (OpenWayback) is that new items will only be visible in daily batches.
 
-#### Open questions
-
-- ???
-
 ## (B) Proposal to split CDX files by collection
 
 OpenWayback has a [`WatchedCDXSource` facility](https://github.com/iipc/openwayback/wiki/WatchedCDXSource:-Dynamically-Adding-CDX-Indexes) for dynamically monitoring a folder for multiple CDX files. Rather than one big CDX file, we will implement several smaller CDX files partitioned by collection druid.
