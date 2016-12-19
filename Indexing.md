@@ -80,3 +80,7 @@ This has the benefit of making all search queries use no more than 4 CDX files. 
 
 - How would we implement the data rollup? We could do this via cron and use a time-based approach (needs more specifics).
 - How do we need to change the robot step to see the new level 0 file?
+
+#### Costs
+
+This option requires development time as tracked in Issue [#47](https://github.com/sul-dlss/was_robot_suite/issues/47) and Issue [#25](https://github.com/sul-dlss/openwayback/issues/25).
