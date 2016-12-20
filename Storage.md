@@ -105,7 +105,7 @@ This would implement a clustered distributed file system at the system-level. De
 
 There are a variety of open-source solutions, such as [HDFS (Hadoop)](https://hadoop.apache.org) or [iRODS](https://irods.org/documentation/), and vendor products, like [Amazon S3](https://aws.amazon.com/getting-started/projects/migrate-petabyte-scale-data).
 
-Many HDFS deployments, for example, are petabyte-scale with inexpensive disk and hardware. Node deployments use local disk rather than NFS mounts, typically. HDFS, in particular, provides an NFS gateway for a cluster which makes the HDFS data storage accessible via the Linux filesystem.
+Many HDFS deployments, for example, are petabyte-scale with inexpensive disk and hardware. Node deployments use local disk rather than NFS mounts, typically. HDFS, in particular, provides an NFS gateway for a cluster which makes the HDFS data storage accessible via the Linux filesystem, but it does not support random write workloads.
 
 #### Costs
 
