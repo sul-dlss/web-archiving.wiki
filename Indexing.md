@@ -63,10 +63,10 @@ This has the benefit of making all search queries use no more than 4 CDX files. 
 <bean class="org.archive.wayback.resourceindex.CompositeSearchResultSource">
   <property name="CDXSources">
     <list>
-      <value>${wayback.basedir}/indices/cdx/index-level0.cdx</value>
-      <value>${wayback.basedir}/indices/cdx/index-level1.cdx</value>
-      <value>${wayback.basedir}/indices/cdx/index-level2.cdx</value>
-      <value>${wayback.basedir}/indices/cdx/index-level3.cdx</value>
+      <value>${wayback.basedir}/indices/cdx/level0.cdx</value>
+      <value>${wayback.basedir}/indices/cdx/level1.cdx</value>
+      <value>${wayback.basedir}/indices/cdx/level2.cdx</value>
+      <value>${wayback.basedir}/indices/cdx/level3.cdx</value>
     </list>
   </property>
 </bean>
