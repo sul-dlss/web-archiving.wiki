@@ -29,9 +29,9 @@ Only the was-robots* VMs mount `/web-archiving-stage`.
 
 # Storage for WARC data files
 
-In December 2016, we developed several proposals for how we can increase the storage of the WARC files. Currently we have 200k WARC files taking ~25TB on a single NFS mount (namely, `/web-archiving-stacks/data/collections`), the content is expected to grow at ~5TB a year. The current implementation hardcodes or configures the location of the stacks as a single directory. We've verified with systeam that we currently have a limitation on our NFS mounts to tens of TB.
+In December 2016, we developed several proposals for how we can increase the storage of the WARC files. Currently we have 200k WARC files taking ~25TB on a single NFS mount (namely, `/web-archiving-stacks/data/collections`), the content is expected to grow at ~5TB a year. The current implementation hardcodes or configures the location of the stacks as a single directory. We've verified with systeam that we currently have a limitation on our NFS mounts of 100 TB per mount.
 
-It's important to note that DOR stacks has a similar problem with the current limits of network volumes maxing out at tens of TB. SDR also has this problem and they developed custom (i.e., not reusable) application-level code to implement a scheme similar to (A) below.
+It's important to note that DOR stacks has a similar problem with the current limits of network volumes maxing out at 100 TB per mount. SDR also has this problem and they developed custom (i.e., not reusable) application-level code to implement a scheme similar to (A) below.
 
 There may be other applications that need more than 50TB of storage, and we try to weigh the costs of developing a solution at the application-level vs. the system-level.
 
