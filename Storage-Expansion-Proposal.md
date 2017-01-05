@@ -1,4 +1,4 @@
-## Storage for WARC data files (and DOR stacks, and SDR preservation files ...)
+# Storage Expansion needed for WARC data files (and DOR stacks, and SDR preservation files ...)
 
 # The Problem
 
@@ -78,6 +78,7 @@ and a snippet from the XSLT:
 - This is a custom application-level solution that requires a non-trivial amount of developer effort.
 
 #### Costs
+
 - developer effort to create new storage logic (gem?)
 - developer effort to update common accessioning robots
   - How can we change the contentMetadata generator to use the appropriate stacks volume? What if we need to reorganize partitions later?
@@ -96,26 +97,38 @@ and a snippet from the XSLT:
 
 ## Proposal B: Distributed file system at system-level
 
-This would implement a clustered distributed file system at the system-level. Depending on the solution, it may change how the API of how applications read/write data. Most distributed files systems implement sharding at the block-level and manage free space at the node-level.
+Implement a clustered distributed file system at the system-level. Depending on the solution, it may change how the API of how applications read/write data. Most distributed files systems implement sharding at the block-level and manage free space at the node-level.
 
 There are a variety of open-source solutions, such as [HDFS (Hadoop)](https://hadoop.apache.org) or [iRODS](https://irods.org/documentation/), and vendor products, like [Amazon S3](https://aws.amazon.com/getting-started/projects/migrate-petabyte-scale-data).
 
 Many HDFS deployments, for example, are petabyte-scale with inexpensive disk and hardware. Node deployments use local disk rather than NFS mounts, typically. HDFS, in particular, provides an NFS gateway for a cluster which makes the HDFS data storage accessible via the Linux filesystem, but it does not support random write workloads.
 
-#### Costs
+#### Implications
 
 - This is a non-trivial amount of effort for both systeam and the application developers.
 - Applications would need to use the storage API, not the native Linux filesystem, unless we implement an NFS or FUSE gateway.
 - For an open source solution, we would manage our own storage clusters and software on an ongoing basis.
 - For a vendor solution, we would need to manage that relationship and monetary costs.
 
+#### Costs
+
+- vendor software, if chosen:  purchase / maint ..
+- open source software:  purchase and manage our own storage clusters and the software
+Either:
+- systeam effort to implement NFS or FUSE gateway to this storage
+OR
+- developer effort for updating all access to storage API
+  - WARC files
+  - stacks files
+  - SDR preservation files
+
 #### Open questions
 
 - We could implement a middleware layer for a Storage Web Service that generically solves a repo-based read/write file service.
 
-## (C) Virtual mount at system-level
+## Proposal C: Virtual mount at system-level
 
-This would implement a hardware or system-level solution to make very large "virtual" mounts. Vendors have solutions that provide multi-PB volumes, for example, [NetApp has an "infinite volume"](https://library.netapp.com/ecmdocs/ECMP1368017/html/GUID-09E4F8FA-92D1-4746-BCC1-F6EBDB8B9A62.html) offering.
+Implement a hardware or system-level solution to make very large "virtual" mounts. Vendors have solutions that provide multi-PB volumes, for example, [NetApp has an "infinite volume"](https://library.netapp.com/ecmdocs/ECMP1368017/html/GUID-09E4F8FA-92D1-4746-BCC1-F6EBDB8B9A62.html) offering.
 
 Applications would simply use the filesystem as-is via NFS.
 
@@ -124,17 +137,3 @@ Details forthcoming after discussion with systeam...
 #### Costs
 
 - Most likely this would be a vendor solution that would cost money and require systeam to manage.
-
-# Storage for CDX index files
-
-## AGREED: Isolate index files
-
-We will implement a decidated NFS mount partition for the indices (see Issue [#22](https://github.com/sul-dlss/web-archiving/issues/22)), thus we will have a new 1TB NFS mount:
-
-- `/web-archiving-stacks/data/indices`
-
-This will not improve performance significantly, but it will improve the organization and keep the partition distinct (and ignorant) for the shared storage plan in (A). Because the sort/merge operation is heavily sequential scans of the disk, implementing faster SSD disks won't improve performance that much over Hybrid or HDD disks. On the read side, SSD disks would be faster, but speeding up the OpenWayback interface isn't in scope.
-
-#### Costs
-
-- This is systeam work with no changes to the application-level.
