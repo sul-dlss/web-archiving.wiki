@@ -22,6 +22,11 @@ There may be other applications that need more than 50TB of storage.
 
 In December 2016, we developed several proposals for how we can increase the storage of the WARC files. Here we try to weigh the costs of developing a solution at the application-level vs. the system-level.
 
+- [Proposal A: Sequential multi-volume storage at application-level](https://github.com/sul-dlss/web-archiving/wiki/Storage-Expansion_proposal/#Proposal-A:-Sequential-multi-volume-storage-at-application-level)
+- [Proposal B: Distributed file system at system-level]
+- [Proposal C: Virtual mount at system-level]
+
+
 ## Proposal A: Sequential multi-volume storage at application-level
 
 Implement a storage plan at the application-layer that uses relatively small (~10TB) NFS mounts that, as a collection, will hold all the WARC files.
