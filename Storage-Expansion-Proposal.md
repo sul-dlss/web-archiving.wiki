@@ -1,6 +1,6 @@
-# Storage for WARC data files (and DOR stacks, and SDR preservation files ...)
+## Storage for WARC data files (and DOR stacks, and SDR preservation files ...)
 
-## The Problem
+# The Problem
 
 Our current infrastructure allows a max of 100 TB per mount.  We have applications expecting a single mount point and data that will surpass the 100 TB limit.
 
@@ -18,7 +18,7 @@ SDR also has this problem and they developed custom (i.e., not reusable) applica
 
 There may be other applications that need more than 50TB of storage.
 
-## Proposed Solutions
+# Proposed Solutions
 
 In December 2016, we developed several proposals for how we can increase the storage of the WARC files. Here we try to weigh the costs of developing a solution at the application-level vs. the system-level.
 
