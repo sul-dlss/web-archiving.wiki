@@ -22,7 +22,7 @@ There may be other applications that need more than 50TB of storage.
 
 In December 2016, we developed several proposals for how we can increase the storage of the WARC files. Here we try to weigh the costs of developing a solution at the application-level vs. the system-level.
 
-### (Proposal A) Sequential multi-volume storage at application-level
+## Proposal A: Sequential multi-volume storage at application-level
 
 Implement a storage plan at the application-layer that uses relatively small (~10TB) NFS mounts that, as a collection, will hold all the WARC files.
 
@@ -33,9 +33,9 @@ Implement a storage plan at the application-layer that uses relatively small (~1
 
 The implications of this is that the wayback software's `path-index.txt` file which maps WARC files into file system locations would need to accommodate the multiple partitions. Also the common-accessioning shelving mechanism would need to accommodate the multiple partitions when processing web crawls, as would any other robot code that reads from the web archiving stacks.
 
-#### Storage Application logic
+#### Storage (gem) logic
 
-The application logic that does the CRUD operations for this scheme would be implemented as an open-source Ruby gem so that it may be shared with other projects. We could follow the logic in the SDR preservation core code (specifically, [Moab's `StorageRepository`](https://github.com/sul-dlss/moab-versioning/blob/master/lib/moab/storage_repository.rb#L22)), that is, roughly:
+The application logic that does the CRUD operations for this scheme would be implemented as an open-source Ruby gem (hopefully) so that it may be shared with other projects. We could follow the logic in the SDR preservation core code (specifically, [Moab's `StorageRepository`](https://github.com/sul-dlss/moab-versioning/blob/master/lib/moab/storage_repository.rb#L22)), that is, roughly:
 
  - **config**: list all partitions in the repository
  - **create**: use last partition (*assumes* to have free space)
@@ -71,22 +71,30 @@ and a snippet from the XSLT:
      </xsl:attribute>
 ```
 
-#### Costs
+#### Implications
 
-- This is a custom application-level solution that requires a non-trivial amount of developer effort.
 - The implementation may not be reusable for other and/or future applications. It would be extra cost for us to design and develop a more generic solution at the application-level as other applications, like stacks and SDR, have differing requirements.
 - There are several limitations to this approach, such as hardcoding data locations in `contentMetadata`, which may make moving to a different implementation later more difficult.
+- This is a custom application-level solution that requires a non-trivial amount of developer effort.
+
+#### Costs
+- developer effort to create new storage logic (gem?)
+- developer effort to update common accessioning robots
+  - How can we change the contentMetadata generator to use the appropriate stacks volume? What if we need to reorganize partitions later?
+- developer effort to update web archiving robots
+- developer effort to update stacks application
+  - Do we ever need to update/delete files in the stacks?
+- Are there ANY other applications that need read or read/write access to the web archiving stacks?
+- developer effort to update SDR preservation code
+- other?
 
 #### Open questions
 
-- Do we want to rename the `/web-archiving-stacks/data/` to `/web-archiving-stacks/data/disk01/`? It will involve updating the `path-index.txt` file, and remediating the DOR objects if we want to have the `contentMetadata/@stacks` metadata correct.
-- Are there ANY other applications that need read or read/write access to the web archiving stacks?
-- Do we ever need to update/delete files in the stacks?
-- How can we change the contentMetadata generator to use the appropriate stacks volume? What if we need to reorganize partitions later?
+- Would we want to rename the `/web-archiving-stacks/data/` to `/web-archiving-stacks/data/disk01/`? It will involve updating the `path-index.txt` file, and remediating the DOR objects if we want to have the `contentMetadata/@stacks` metadata correct.
 - Can we reuse or version the Moab::StorageRepository class in the moab-versioning gem?
 - Why don't we use `/stacks` for all the WARCs?
 
-## (B) Distributed file system at system-level
+## Proposal B: Distributed file system at system-level
 
 This would implement a clustered distributed file system at the system-level. Depending on the solution, it may change how the API of how applications read/write data. Most distributed files systems implement sharding at the block-level and manage free space at the node-level.
 
