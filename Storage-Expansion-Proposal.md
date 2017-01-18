@@ -2,7 +2,7 @@
 
 # The Problem
 
-Our current infrastructure allows a max of 50 TB per mount.  We have applications expecting a single mount point and data that will surpass the 50 TB limit.
+Our current infrastructure limits storage to 50 TB per filesystem mount, and we have applications that will surpass that threshold. Depending on our storage growth needs, we will need to implement a, hopefully, common solution that all our applications can use.
 
 ### WARC files
 
