@@ -29,7 +29,7 @@ There may be other applications that need more storage.
 In December 2016, we developed several proposals for how we can increase the storage of the WARC files. Here we try to weigh the costs of developing a solution at the application-level vs. the system-level.
 
 - [Proposal A: Sequential multi-volume storage at application-level](https://github.com/sul-dlss/web-archiving/wiki/Storage-Expansion-Proposal#proposal-a-sequential-multi-volume-storage-at-application-level) (aka what SDR does)
-- [Proposal B: Distributed file system at system-level and application-level](https://github.com/sul-dlss/web-archiving/wiki/Storage-Expansion-Proposal#proposal-b-distributed-file-system-at-system-level)
+- [Proposal B: Distributed file system at system-level and application-level](https://github.com/sul-dlss/web-archiving/wiki/Storage-Expansion-Proposal#proposal-b-distributed-file-system-at-system-level-and-application-level)
 - [Proposal C: Virtual mount at system-level](https://github.com/sul-dlss/web-archiving/wiki/Storage-Expansion-Proposal#proposal-c-virtual-mount-at-system-level)
 
 
