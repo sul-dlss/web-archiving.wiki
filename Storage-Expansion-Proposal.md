@@ -6,15 +6,17 @@ Our current infrastructure allows a max of 100 TB per mount.  We have applicatio
 
 ### WARC files
 
-Currently we have 200k web crawl archival (WARC) files using ~25TB on a single NFS mount (namely, `/web-archiving-stacks/data/collections`).  Our WARC content is expected to grow at ~5TB a year. Our current implementation of our local wayback software expects the location of the web-archiving stacks as a single directory (as does the common accessioning robots, which puts WARC files into that location).
+Currently we have 200k web crawl archival (WARC) files using ~25TB on a single NFS mount (namely, `/web-archiving-stacks/data/collections`).  Our WARC content is expected to grow at a minimum of ~5TB a year. Our current implementation of our local wayback software expects the location of the web-archiving stacks as a single directory (as does the common accessioning robots, which puts WARC files into that location).
 
 ### DOR stacks
 
-DOR stacks has a similar problem surfacing with the current limits of network volumes maxing out at 100 TB per mount. 
+DOR stacks has a similar problem surfacing with the current limits of network volumes maxing out at 50TB per mount. 
 
 ### SDR preservation files
 
-SDR also has this problem and they developed custom (i.e., not reusable) application-level code to implement a scheme similar to (Proposal A) below.
+SDR also has this problem and they developed custom (i.e., not reusable) application-level code to implement a scheme similar to (Proposal A) below. This solution has operational management implications, especially with remediation.
+
+### Other content
 
 There may be other applications that need more than 50TB of storage.
 
@@ -22,8 +24,8 @@ There may be other applications that need more than 50TB of storage.
 
 In December 2016, we developed several proposals for how we can increase the storage of the WARC files. Here we try to weigh the costs of developing a solution at the application-level vs. the system-level.
 
-- [Proposal A: Sequential multi-volume storage at application-level](https://github.com/sul-dlss/web-archiving/wiki/Storage-Expansion-Proposal#proposal-a-sequential-multi-volume-storage-at-application-level)
-- [Proposal B: Distributed file system at system-level](https://github.com/sul-dlss/web-archiving/wiki/Storage-Expansion-Proposal#proposal-b-distributed-file-system-at-system-level)
+- [Proposal A: Sequential multi-volume storage at application-level](https://github.com/sul-dlss/web-archiving/wiki/Storage-Expansion-Proposal#proposal-a-sequential-multi-volume-storage-at-application-level) (aka what SDR does)
+- [Proposal B: Distributed file system at system-level and application-level](https://github.com/sul-dlss/web-archiving/wiki/Storage-Expansion-Proposal#proposal-b-distributed-file-system-at-system-level)
 - [Proposal C: Virtual mount at system-level](https://github.com/sul-dlss/web-archiving/wiki/Storage-Expansion-Proposal#proposal-c-virtual-mount-at-system-level)
 
 
@@ -54,7 +56,7 @@ Over time, when space is needed, we would:
 2. update the configuration to list that storage partition in the repository
 3. restart applications
 
-The guidelines from SDR is to add another partition when the latest partition is at 75% capacity. This allows for updates in place.
+The guidelines from SDR is to add another partition when the latest partition is at **75% capacity**. This allows for updates in place.
 
 #### DOR shelving
 
@@ -78,6 +80,7 @@ and a snippet from the XSLT:
 
 #### Implications
 
+- The operational management costs are significant, especially for remediation in particular, and it may require tools for migrating objects from an older partition to a newer one and manual intervention and monitoring.
 - The implementation may not be reusable for other and/or future applications. It would be extra cost for us to design and develop a more generic solution at the application-level as other applications, like stacks and SDR, have differing requirements.
 - There are several limitations to this approach, such as hardcoding data locations in `contentMetadata`, which may make moving to a different implementation later more difficult.
 - This is a custom application-level solution that requires a non-trivial amount of developer effort.
@@ -100,7 +103,7 @@ and a snippet from the XSLT:
 - Can we reuse or version the Moab::StorageRepository class in the moab-versioning gem?
 - Why don't we use `/stacks` for all the WARCs?
 
-## Proposal B: Distributed file system at system-level
+## Proposal B: Distributed file system at system-level (and application-level)
 
 Implement a clustered distributed file system at the system-level. Depending on the solution, it may change how the API of how applications read/write data. Most distributed files systems implement sharding at the block-level and manage free space at the node-level.
 
@@ -110,7 +113,7 @@ Many HDFS deployments, for example, are petabyte-scale with inexpensive disk and
 
 #### Implications
 
-- This is a non-trivial amount of effort for both systeam and the application developers.
+- This is a non-trivial amount of effort for **both** systeam and the application developers.
 - Applications would need to use the storage API, not the native Linux filesystem, unless we implement an NFS or FUSE gateway.
 - For an open source solution, we would manage our own storage clusters and software on an ongoing basis.
 - For a vendor solution, we would need to manage that relationship and monetary costs.
@@ -137,7 +140,10 @@ Implement a hardware or system-level solution to make very large "virtual" mount
 
 Applications would simply use the filesystem as-is via NFS.
 
-Details forthcoming after discussion with systeam...
+#### Implications
+
+- The implementation would be transparent to our all applications.
+- systeam would need to implement and manage the solution at the systems-level, including interacting with UIT.
 
 #### Costs
 
