@@ -10,7 +10,7 @@ Currently we have 200k web crawl archival (WARC) files using ~25TB on a single N
 
 ### DOR stacks
 
-DOR stacks has a similar problem surfacing with the current limits of network volumes maxing out at 50TB per mount. 
+DOR stacks has a similar problem, and does not have a solution as yet.
 
 ### SDR preservation files
 
