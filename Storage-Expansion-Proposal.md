@@ -10,7 +10,7 @@ Currently we have 200k web crawl archival (WARC) files using ~25TB on a single N
 
 ### DOR stacks
 
-DOR stacks has a similar problem, and does not have a solution as yet.
+DOR stacks has a similar problem, and does not have a solution as yet. It has used roughly half of its storage (25TB out of 50TB).
 
 ### SDR preservation files
 
