@@ -22,7 +22,7 @@ The digital preservation group also has several mounts and manually manages thei
 
 ### Other content
 
-There may be other applications that need more than 50TB of storage.
+There may be other applications that need more storage.
 
 # Proposed Solutions
 
