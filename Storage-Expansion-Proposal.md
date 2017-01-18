@@ -2,7 +2,7 @@
 
 # The Problem
 
-Our current infrastructure allows a max of 100 TB per mount.  We have applications expecting a single mount point and data that will surpass the 100 TB limit.
+Our current infrastructure allows a max of 50 TB per mount.  We have applications expecting a single mount point and data that will surpass the 50 TB limit.
 
 ### WARC files
 
