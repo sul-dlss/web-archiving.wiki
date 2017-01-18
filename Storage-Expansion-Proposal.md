@@ -85,6 +85,7 @@ and a snippet from the XSLT:
 #### Implications
 
 - The operational management costs are significant, especially for remediation in particular, and it may require tools for migrating objects from an older partition to a newer one and manual intervention and monitoring.
+- As mounts proliferate, we have operational costs to manage those mounts. For example, we currently have **50 NFS mounts** on our infrastructure workflow (sul-robots1-prod) VM.
 - The implementation may not be reusable for other and/or future applications. It would be extra cost for us to design and develop a more generic solution at the application-level as other applications, like stacks and SDR, have differing requirements.
 - There are several limitations to this approach, such as hardcoding data locations in `contentMetadata`, which may make moving to a different implementation later more difficult.
 - This is a custom application-level solution that requires a non-trivial amount of developer effort.
