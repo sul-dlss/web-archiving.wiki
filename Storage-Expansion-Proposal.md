@@ -16,7 +16,7 @@ DOR stacks has a similar problem, and does not have a solution as yet. It has us
 
 SDR also has this problem. They developed *custom* (i.e., not reusable) application-level code to implement a scheme similar to (Proposal A) below.
 
-This solution has significant operational management implications, especially with remediation.
+This solution has significant operational management implications, especially with remediation. They currently have several mounts and more than 200TB.
 
 ### Digital preservation files
 
