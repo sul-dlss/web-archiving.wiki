@@ -50,6 +50,14 @@ Stanford Web Archive Portal (SWAP) machines make individual web crawls available
 
 https://en.wikipedia.org/wiki/Web_ARChive
 
+### WAS
+
+Web Archiving Service(s)
+
+### WASAPI
+
+Web Archiving Systems API
+
 ### was-downloader
 
 VM used to download WARCs, which are then set up to be accessioned as crawl objects. It is a separate box because we do checksums on the downloaded WARCs to ensure correctness, and this requires processing power that shouldn't be competing with, say was-robots or with heritrix crawling.
