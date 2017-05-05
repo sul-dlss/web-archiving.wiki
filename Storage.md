@@ -5,7 +5,7 @@ This document discusses storage organization for Web Archiving:
 
 # Storage Organization
 
-- `/web-archiving-stacks/` - NFS mount
+- `/was_unaccessioned_data/` - NFS mount
   - `app/` - has some JAR files, see Issue [#21](https://github.com/sul-dlss/web-archiving/issues/21)
   - `data/`
     - `collections/` - contains WARC files
@@ -17,7 +17,7 @@ This document discusses storage organization for Web Archiving:
       - `path_working/` - contains pipeline path data per druid
     - `tmp/`
 
-- `/web-archiving-stage` - NFS mount (note that "stage" means staging data, not our "stage" environment)
+- `/was_unaccessioned_data` - NFS mount (note that "stage" means staging data, not our "stage" environment)
   - `app/` - has some JAR files, see Issue [#21](https://github.com/sul-dlss/web-archiving/issues/21)
   - `jobs/` - Holds Heritrix output
   - `lockss/` - from one-time project, may not be needed anymore
@@ -25,7 +25,7 @@ This document discusses storage organization for Web Archiving:
   - `tmp/`
 
 The `wayback*`, `sul-robots*` (for common-accessioning), and `was-robots*` VMs both mount `/web-archiving-stacks`.
-Only the was-robots* VMs mount `/web-archiving-stage`.
+Only the was-robots* VMs mount `/was_unaccessioned_data`.
 
 # Storage for WARC data files
 
