@@ -24,7 +24,7 @@ We also may use heritrix to capture recent web data to add to existing crawl obj
 
 (this code no longer works for us)
 
-This java code _was_ used to "download" WARC files from Archive-It, which are then accessioned as crawl objects. It is made available to the robots in the app subdirectory of the /web-archiving-stage mount point.
+This java code _was_ used to "download" WARC files from Archive-It, which are then accessioned as crawl objects. It is made available to the robots in the app subdirectory of the /was_unaccessioned_data mount point.
 
 More information is in consul: https://consul.stanford.edu/display/WARC/Downloading+WARCs+from+Archive-It
 
